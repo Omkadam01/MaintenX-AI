@@ -196,7 +196,7 @@ def build_technical_report_pdf() -> None:
             "Performance (Local Intel i5-8350U, CPU-only, fd001-xgboost-v2.0.0):",
             f"  • Model size: {p3['phase2_xgboost_champion']['model_size_kb']} KB  |  Cold start: {p4['cold_start_init_ms']} ms  |  RSS: {p4['memory_rss_mb']['before']} → {p4['memory_rss_mb']['after']} MB",
             f"  • HTTP POST /api/v1/predict/rul (25-cyc hist + SQLite): {p4['http_predict_rul_single_25cyc_hist']['median_ms']} ms median / {p4['http_predict_rul_single_25cyc_hist']['p95_ms']} ms P95",
-            f"  • Historical Phase 1 MLP ONNX reference: 244.44 KB → 47.61 KB (0.0226 ms single, max diff 6.10e-5)",
+            "  • Historical Phase 1 MLP ONNX reference: 244.44 KB → 47.61 KB (0.0226 ms single, max diff 6.10e-5)",
             "",
             "Security & Public Demo Policy (MAINTENX_DEMO_MODE=true):",
             "  • All persistent mutations (promote, alert ack, maintenance create) blocked with HTTP 403.",
