@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maintenx-ai"
-version = "1.0.0"
-description = "MaintenX AI — Intelligent Asset Reliability & Predictive Maintenance Platform"
+version = "2.1.0rc1"
+description = "MaintenX AI — Industrial Asset Intelligence & Predictive Maintenance Platform"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 authors = [
   { name = "Om Kiran Kadam" }

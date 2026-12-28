@@ -38,6 +38,10 @@ COPY --from=frontend-build --chown=maintenx:maintenx /frontend/dist ./frontend/d
 RUN mkdir -p /app/data/raw && chown -R maintenx:maintenx /app/data
 USER maintenx
 
+# Acquire public-domain NASA C-MAPSS FD001 at image build time so clean cloud
+# deployments (e.g., Render free tier) never boot with an empty demo dashboard.
+RUN python -m src.data.acquire --subsets FD001
+
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \

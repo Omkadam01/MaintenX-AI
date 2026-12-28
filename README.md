@@ -1,23 +1,27 @@
-# MaintenX AI — Intelligent Asset Reliability & Predictive Maintenance Platform
+# MaintenX AI — Industrial Asset Intelligence & Predictive Maintenance Platform
+
+[![CI](https://github.com/Omkadam01/MaintenX-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Omkadam01/MaintenX-AI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-334155.svg)](requirements-prod.txt)
+[![React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-0d9488.svg)](frontend/)
 
 **Developer:** Om Kiran Kadam  
-**Category:** Industrial AI · Time-Series ML · MLOps · Full-Stack Engineering  
-**Dataset:** NASA C-MAPSS Turbofan Engine Degradation Simulation (FD001–FD004 acquired; FD001 primary benchmark)
+**Repository:** [github.com/Omkadam01/MaintenX-AI](https://github.com/Omkadam01/MaintenX-AI)  
+**Dataset:** NASA C-MAPSS Turbofan Engine Degradation Simulation (FD001 primary benchmark; excluded from Git and retrieved reproducibly via `src.data.acquire`)
 
-> **Scope Notice:** MaintenX AI is an engineering decision-support prototype using simulated NASA C-MAPSS data. It is **not** a certified industrial control system and does not automatically control physical machinery.
+> **Scope & Safety Notice:** MaintenX AI is an engineering decision-support prototype trained on simulated **NASA C-MAPSS** turbofan degradation data. It is **not** a certified industrial control system, has not been validated on unrelated machinery, and must not automatically control physical equipment.
 
 ---
 
-## Key Verified Results (NASA C-MAPSS FD001)
+## Key Verified Results (`v2.1.0-rc1` — NASA C-MAPSS FD001)
 
-- **Zero-leakage engine-grouped split:** 80 dev-train engines (16,590 rows), 20 validation engines (4,041 rows), 100 official held-out test engines (**0 engine overlap**).
-- **153 strictly causal engineered features** (rolling means/stds over `[5, 10, 20]` cycles, lag deltas, EWM, cycle elapsed); 7 constant raw columns dropped using dev-train split only.
-- **Validation-selected champion:** `fd001-mlp_neural-v1.0.0` (`MLPRegressor`, 244.4 KB) — Val RMSE **15.85** cycles (MAE **10.83**, R² **0.856**); Official Test RMSE **15.85** (cap 125), MAE **11.47**, R² **0.843**, Critical-zone (`0–30` cyc) MAE **5.23** cycles.
-- **Strong gradient-boosted runner-up:** `xgboost` achieved Official Test RMSE **15.07** and NASA PHM asymmetric score **397.4** (vs `mlp_neural` 662.9) — kept as candidate to avoid post-hoc test-set selection.
-- **Task B Failure-Risk Classifier (`XGBClassifier`, ≤30 cyc horizon, val-selected threshold `0.92`):** Val F1 **0.868**, Official Test F1 **0.818**, Test ROC-AUC **0.990**.
-- **Task C Split-Conformal Intervals (90% nominal):** ±**27.53 cycles** half-width; empirical coverage **90.0%** (val), **92.0%** (official test).
-- **CPU Inference Benchmark (Intel i5-8350U, native joblib):** Single-record median **0.124 ms** (P95 **0.222 ms**); Batch-64 **233,662 rec/s**; Batch-256 **354,227 rec/s**.
-- **Automated Tests:** **14 / 14 `pytest` tests passed** in 10.34 s.
+- **Active Served Champion (consistent across API, DB, Registry, MLflow & SHAP):** **`fd001-xgboost-v2.0.0`** (`XGBRegressor`, `594.14 KB`, 3-way engine-grouped split `70/15/15`, `0` overlap) — Sel-Val RMSE **15.09**, Cal RMSE **17.43**, historical FD001 Test RMSE **15.83** (cap 125) / **17.07** (uncapped), independent split-conformal **±31.53 cycles**.
+- **Offline Temporal Research Leader (Kaggle T4 GPU):** **`gru_seq`** (`gru_seq_fd001.pt`) — Sel-Val RMSE **13.82**, Cal RMSE **14.70**, Test RMSE **14.08** (cap) / **15.23** (uncap), NASA PHM score **409.5**, independent conformal **±25.06 cycles (92.0% test coverage)**.
+- **Vectorized NumPy Serving Speedup:** Shift-centered causal rolling features (`src/features/engineering_fast.py`, `max_abs_diff = 5.96e-07`, causal diff `0.00e+00`) cut end-to-end HTTP `POST /api/v1/predict/rul` latency (25-cycle history + Pydantic + SQLite commit) from `~190–300 ms` down to **`31.70 ms` median / `44.55 ms` P95** (`cold_start: 57.11 ms`, RSS `192 → 204 MB`).
+- **Practical Workflows:** Compatible CSV ingestion (strict 26-column schema check, safely rejects unrelated machinery CSVs, `persisted: false`), historical sensor replay (zero future RUL exposure), hypothetical What-If policy explorer, exportable CSV / Printable HTML-PDF / JSON reports, KS/PSI drift monitoring, and bounded public demo mode (`MAINTENX_DEMO_MODE=true`).
+- **Verified Quality & CI:** **28 / 28** local `pytest` tests passed; GitHub Actions (`frontend-check`, `backend-tests`, `docker-compose-smoke`) **3 / 3 passing** on `ubuntu-latest`.
+
+> **License:** Original MaintenX AI software is licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for NASA C-MAPSS provenance and third-party notices, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
 ---
 
