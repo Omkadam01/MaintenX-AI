@@ -1,0 +1,114 @@
+{
+  "phase": "phase3_xgboost_and_feature_engineering_benchmark",
+  "generated_at_utc": "2026-12-27T17:37:53.622246+00:00",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.0",
+    "cpu_count": 8,
+    "gpu_used": false
+  },
+  "memory_rss_mb": {
+    "before": 135.76,
+    "after": 184.18,
+    "delta": 48.42
+  },
+  "discrepancy_clarification": {
+    "phase1_mlp_artifact": "models/artifacts/FD001/mlp_neural.joblib",
+    "phase1_mlp_size_kb": 244.44,
+    "phase1_mlp_sha256": "7b0712affa3bf3bbba4de8e5f1c85d726b5fa74d6dc1b8211cab92cb6b5472a5",
+    "phase1_mlp_onnx_size_kb": 47.61,
+    "note": "The earlier 244.44 KB -> 47.61 KB ONNX benchmark (0.0226 ms) benchmarked Phase 1 MLPRegressor, NOT Phase 2 XGBoost champion."
+  },
+  "phase2_xgboost_champion": {
+    "artifact_path": "models/artifacts/FD001_phase2/xgboost.joblib",
+    "model_type": "XGBRegressor",
+    "model_size_kb": 594.14,
+    "model_sha256": "55be0cc4ac4c1073b1b4b04308d29df1593a168e812caaa12324dfc247ec5362",
+    "native_cpu": {
+      "single": {
+        "warmup_runs": 15,
+        "timed_runs": 150,
+        "median_ms": 1.253,
+        "mean_ms": 1.5885,
+        "p95_ms": 3.8399
+      },
+      "batch_64": {
+        "warmup_runs": 10,
+        "timed_runs": 100,
+        "median_ms": 2.7516,
+        "mean_ms": 3.2181,
+        "p95_ms": 5.5782,
+        "throughput_rec_per_sec": 23259.2
+      },
+      "batch_256": {
+        "warmup_runs": 10,
+        "timed_runs": 80,
+        "median_ms": 5.5347,
+        "mean_ms": 8.9886,
+        "p95_ms": 34.8908,
+        "throughput_rec_per_sec": 46253.6
+      }
+    },
+    "onnx": {
+      "available": false,
+      "note": "Phase 1/2 ONNX speedup (5.5x) belonged to MLPRegressor, NOT XGBoost.",
+      "onnxmltools_installed": false,
+      "reason": "onnxmltools not installed; skl2onnx does not natively convert XGBRegressor without onnxmltools."
+    }
+  },
+  "feature_engineering_optimization": {
+    "max_abs_diff_vs_pandas_full_test": 5.960464477539062e-07,
+    "causal_future_mutation_max_diff_past": 0.0,
+    "single_with_25cyc_hist": {
+      "before_pandas": {
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "median_ms": 211.532,
+        "mean_ms": 234.9091,
+        "p95_ms": 386.6765
+      },
+      "after_numpy": {
+        "warmup_runs": 5,
+        "timed_runs": 60,
+        "median_ms": 11.5503,
+        "mean_ms": 11.4978,
+        "p95_ms": 16.1583
+      },
+      "speedup_median_x": 18.31
+    },
+    "batch_64": {
+      "before_pandas": {
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_ms": 415.3438,
+        "mean_ms": 420.0709,
+        "p95_ms": 488.2272
+      },
+      "after_numpy": {
+        "warmup_runs": 5,
+        "timed_runs": 50,
+        "median_ms": 20.9966,
+        "mean_ms": 22.2709,
+        "p95_ms": 31.3827
+      },
+      "speedup_median_x": 19.78
+    },
+    "complete_pipeline_xgb_single_25cyc": {
+      "before_pandas": {
+        "warmup_runs": 5,
+        "timed_runs": 25,
+        "median_ms": 272.5573,
+        "mean_ms": 281.6211,
+        "p95_ms": 366.8173
+      },
+      "after_numpy": {
+        "warmup_runs": 5,
+        "timed_runs": 50,
+        "median_ms": 14.7139,
+        "mean_ms": 15.4089,
+        "p95_ms": 21.8793
+      },
+      "speedup_median_x": 18.52
+    }
+  }
+}

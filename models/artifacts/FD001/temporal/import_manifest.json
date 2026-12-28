@@ -1,0 +1,22 @@
+{
+  "source_zip": "media_1798392744918_3aea9837.zip",
+  "zip_bytes": 271669,
+  "zip_sha256": "29afc5a7e78a9375f55703da1e02aeaf01f116bb8f06dedca45ed75f848ff43f",
+  "files": [
+    {
+      "name": "gru_seq_fd001.pt",
+      "bytes": 175515,
+      "sha256": "0360e405fc722e62314454ad5c97503780ea70b5a30655d64ad5074f0ff6485c"
+    },
+    {
+      "name": "temporal_results_FD001.json",
+      "bytes": 1953,
+      "sha256": "e5240850f598a296f7114a78b78c2adc54e07810693baf372854d9a00bf6daf2"
+    },
+    {
+      "name": "cnn1d_seq_fd001.pt",
+      "bytes": 93829,
+      "sha256": "19ff25e0959530e4df9f08fff9d3ed8ffcc6c0ec4eef34685f6c8d4a8461ffa6"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maintenx-ai"
+version = "1.0.0"
+description = "MaintenX AI — Intelligent Asset Reliability & Predictive Maintenance Platform"
+requires-python = ">=3.11"
+authors = [
+  { name = "Om Kiran Kadam" }
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

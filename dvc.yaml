@@ -1,0 +1,48 @@
+# MaintenX AI — Latest Approved Release DVC Pipeline (Phase 2/3)
+# Historical Phase 1 pipeline preserved at dvc.phase1.yaml.
+# Note: Platform-dependent skl2onnx+onnxruntime benchmark is run separately via
+# `python -m benchmarks.benchmark_phase2` (or Linux GitHub Actions runner) to
+# avoid Windows 0xC0000005 subprocess exit inside the core reproducibility DAG.
+
+stages:
+  acquire_data:
+    cmd: python -m src.data.acquire --verify-only --subsets FD001
+    deps:
+      - src/data/acquire.py
+      - configs/default.yaml
+    outs:
+      - data/manifests/dataset_provenance.json:
+          cache: false
+
+  train_phase2_3way:
+    cmd: python -m src.models.train_phase2
+    deps:
+      - src/models/train_phase2.py
+      - src/features/engineering.py
+      - src/evaluation/metrics.py
+      - configs/default.yaml
+    outs:
+      - data/manifests/split_3way_FD001.json:
+          cache: false
+    metrics:
+      - artifacts/evaluation/phase2_results_FD001.json:
+          cache: false
+
+  drift_calibration:
+    cmd: python -m scripts.run_drift_calibration
+    deps:
+      - scripts/run_drift_calibration.py
+      - src/monitoring/drift.py
+    metrics:
+      - artifacts/evaluation/phase2_drift_calibration.json:
+          cache: false
+
+  xgb_and_fe_benchmark:
+    cmd: python -m benchmarks.benchmark_phase3_xgboost_and_fe
+    deps:
+      - benchmarks/benchmark_phase3_xgboost_and_fe.py
+      - src/features/engineering_fast.py
+      - models/artifacts/FD001_phase2/xgboost.joblib
+    metrics:
+      - benchmarks/inference_benchmark_phase3_FD001.json:
+          cache: false

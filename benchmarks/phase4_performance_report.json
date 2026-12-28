@@ -1,0 +1,35 @@
+{
+  "phase": "phase4_performance_report",
+  "generated_at_utc": "2026-12-28T02:13:02.186082+00:00",
+  "active_model": "fd001-xgboost-v2.0.0",
+  "serving_feature_engine": "src/features/engineering_fast.py (shift-centered vectorized NumPy)",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.0",
+    "cpu_count": 8,
+    "gpu_used": false
+  },
+  "cold_start_init_ms": 57.11,
+  "memory_rss_mb": {
+    "before": 192.33,
+    "after": 204.18,
+    "delta": 11.85
+  },
+  "http_predict_rul_single_25cyc_hist": {
+    "warmup_runs": 5,
+    "timed_runs": 40,
+    "median_ms": 31.7,
+    "mean_ms": 33.41,
+    "p95_ms": 44.55,
+    "previous_phase2_pandas_approx_ms": "190-300 ms"
+  },
+  "server_reported_inference_ms": {
+    "median_ms": 18.08,
+    "p95_ms": 27.62
+  },
+  "assets_api_response_bytes": 36933,
+  "frontend_bundle_bytes": {
+    "js_total": 636356,
+    "css_total": 20666
+  }
+}

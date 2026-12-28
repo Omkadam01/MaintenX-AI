@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Data & local DB (raw datasets must be acquired via src.data.acquire)
+data/raw/*.txt
+data/raw/*.zip
+data/raw/*.pdf
+data/processed/
+data/*.db
+data/*.db-journal
+
+# MLflow local runs
+mlruns/
+mlartifacts/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,256 @@
+{
+  "subset": "FD001",
+  "model_class": "XGBRegressor (Phase 2 Champion \u2014 SHAP TreeExplainer)",
+  "importance_method": "shap_tree_explainer_mean_abs",
+  "shap_available": true,
+  "shap_sample_size": 400,
+  "top_features": [
+    {
+      "feature": "sensor_4_ewm_10",
+      "importance": 0.2803793251514435
+    },
+    {
+      "feature": "sensor_4_rmean_10",
+      "importance": 0.22555780410766602
+    },
+    {
+      "feature": "sensor_15_rmean_10",
+      "importance": 0.09952864050865173
+    },
+    {
+      "feature": "sensor_15_ewm_10",
+      "importance": 0.058478135615587234
+    },
+    {
+      "feature": "sensor_11_rmean_10",
+      "importance": 0.05652081221342087
+    },
+    {
+      "feature": "sensor_11_rmean_5",
+      "importance": 0.046594370156526566
+    },
+    {
+      "feature": "sensor_15_rmean_5",
+      "importance": 0.03125318884849548
+    },
+    {
+      "feature": "sensor_3_ewm_10",
+      "importance": 0.018356136977672577
+    },
+    {
+      "feature": "sensor_9_ewm_10",
+      "importance": 0.014840476214885712
+    },
+    {
+      "feature": "sensor_3_rmean_10",
+      "importance": 0.011188019998371601
+    },
+    {
+      "feature": "sensor_9_rmean_10",
+      "importance": 0.010878093540668488
+    },
+    {
+      "feature": "sensor_11_ewm_10",
+      "importance": 0.008383069187402725
+    },
+    {
+      "feature": "cycle_elapsed",
+      "importance": 0.006991960108280182
+    },
+    {
+      "feature": "sensor_2_rmean_10",
+      "importance": 0.006531220860779285
+    },
+    {
+      "feature": "sensor_9_rmean_5",
+      "importance": 0.006109640002250671
+    },
+    {
+      "feature": "sensor_15_rmean_20",
+      "importance": 0.004053365904837847
+    },
+    {
+      "feature": "sensor_2_rmean_5",
+      "importance": 0.003946251235902309
+    },
+    {
+      "feature": "sensor_12_rmean_5",
+      "importance": 0.0037873387336730957
+    },
+    {
+      "feature": "sensor_21_rmean_10",
+      "importance": 0.0035832091234624386
+    },
+    {
+      "feature": "sensor_8_rmean_5",
+      "importance": 0.0034468392841517925
+    },
+    {
+      "feature": "sensor_6_ewm_10",
+      "importance": 0.0032912653405219316
+    },
+    {
+      "feature": "sensor_21_rmean_5",
+      "importance": 0.0029375143349170685
+    },
+    {
+      "feature": "sensor_11",
+      "importance": 0.002917426871135831
+    },
+    {
+      "feature": "sensor_4_rmean_5",
+      "importance": 0.0027974331751465797
+    },
+    {
+      "feature": "sensor_7_ewm_10",
+      "importance": 0.002760712057352066
+    },
+    {
+      "feature": "sensor_2_ewm_10",
+      "importance": 0.0025665373541414738
+    },
+    {
+      "feature": "sensor_13_ewm_10",
+      "importance": 0.0022371141240000725
+    },
+    {
+      "feature": "sensor_7_rstd_20",
+      "importance": 0.0022197633516043425
+    },
+    {
+      "feature": "sensor_14_rmean_5",
+      "importance": 0.0021461625583469868
+    },
+    {
+      "feature": "sensor_17_ewm_10",
+      "importance": 0.002083748811855912
+    }
+  ],
+  "top_shap_features": [
+    {
+      "feature": "cycle_elapsed",
+      "mean_abs_shap": 8.10647201538086
+    },
+    {
+      "feature": "sensor_15_rmean_10",
+      "mean_abs_shap": 4.318394184112549
+    },
+    {
+      "feature": "sensor_4_rmean_10",
+      "mean_abs_shap": 3.950516700744629
+    },
+    {
+      "feature": "sensor_11_rmean_5",
+      "mean_abs_shap": 3.755303144454956
+    },
+    {
+      "feature": "sensor_4_ewm_10",
+      "mean_abs_shap": 2.7827303409576416
+    },
+    {
+      "feature": "sensor_8_rmean_20",
+      "mean_abs_shap": 1.5884385108947754
+    },
+    {
+      "feature": "sensor_11_rmean_10",
+      "mean_abs_shap": 1.500443935394287
+    },
+    {
+      "feature": "sensor_6_ewm_10",
+      "mean_abs_shap": 1.4590312242507935
+    },
+    {
+      "feature": "sensor_15_rmean_5",
+      "mean_abs_shap": 1.4501869678497314
+    },
+    {
+      "feature": "sensor_9_rmean_20",
+      "mean_abs_shap": 1.1982860565185547
+    },
+    {
+      "feature": "sensor_3_rmean_10",
+      "mean_abs_shap": 1.1865333318710327
+    },
+    {
+      "feature": "sensor_15_ewm_10",
+      "mean_abs_shap": 1.1224315166473389
+    },
+    {
+      "feature": "sensor_2_rmean_10",
+      "mean_abs_shap": 0.9516225457191467
+    },
+    {
+      "feature": "sensor_2_rmean_5",
+      "mean_abs_shap": 0.9126126766204834
+    },
+    {
+      "feature": "sensor_3_ewm_10",
+      "mean_abs_shap": 0.8163424730300903
+    },
+    {
+      "feature": "sensor_21_rmean_20",
+      "mean_abs_shap": 0.8158939480781555
+    },
+    {
+      "feature": "sensor_7_rmean_20",
+      "mean_abs_shap": 0.8094995021820068
+    },
+    {
+      "feature": "sensor_9_rmean_10",
+      "mean_abs_shap": 0.8080586194992065
+    },
+    {
+      "feature": "sensor_7_rstd_20",
+      "mean_abs_shap": 0.8070089817047119
+    },
+    {
+      "feature": "sensor_9_ewm_10",
+      "mean_abs_shap": 0.7595136165618896
+    },
+    {
+      "feature": "sensor_12_rstd_20",
+      "mean_abs_shap": 0.7162595987319946
+    },
+    {
+      "feature": "sensor_12_rmean_5",
+      "mean_abs_shap": 0.6895398497581482
+    },
+    {
+      "feature": "sensor_8_rstd_20",
+      "mean_abs_shap": 0.688652515411377
+    },
+    {
+      "feature": "sensor_9_rmean_5",
+      "mean_abs_shap": 0.6186283230781555
+    },
+    {
+      "feature": "sensor_20_rmean_20",
+      "mean_abs_shap": 0.6036486625671387
+    },
+    {
+      "feature": "sensor_9_rstd_20",
+      "mean_abs_shap": 0.5474022030830383
+    },
+    {
+      "feature": "sensor_3_rmean_20",
+      "mean_abs_shap": 0.5194802284240723
+    },
+    {
+      "feature": "sensor_11_rstd_20",
+      "mean_abs_shap": 0.4845297634601593
+    },
+    {
+      "feature": "sensor_11_ewm_10",
+      "mean_abs_shap": 0.4564492106437683
+    },
+    {
+      "feature": "sensor_15_rmean_20",
+      "mean_abs_shap": 0.4441036880016327
+    }
+  ],
+  "limitations": [
+    "SHAP values explain Phase 2 XGBoost champion associations on C-MAPSS simulated data (not causal physical failure laws).",
+    "Phase 1 active MLPRegressor lacks native tree-based importance; TreeExplainer is computed on the Phase 2 XGBoost champion.",
+    "Correlated rolling-window features share attribution mass across lags."
+  ]
+}

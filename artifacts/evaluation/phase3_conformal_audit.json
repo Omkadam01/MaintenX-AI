@@ -1,0 +1,80 @@
+{
+  "phase": "phase3_engine_aware_conformal_audit",
+  "generated_at_utc": "2026-12-27T17:36:01.013664+00:00",
+  "model_audited": "models/artifacts/FD001_phase2/xgboost.joblib",
+  "model_sha256": "55be0cc4ac4c1073b1b4b04308d29df1593a168e812caaa12324dfc247ec5362",
+  "n_calibration_engines": 15,
+  "n_calibration_observations": 3175,
+  "nominal_coverage": 0.9,
+  "historical_test_reuse_disclosure": "IMPORTANT: The official FD001 test partition (100 engines) was previously observed in Phase 1 and Phase 2 reports. Phase 3 metrics on FD001 test are historical benchmark comparisons, NOT a newly unseen blind test evaluation. Model-selection criteria are frozen to selection-val RMSE.",
+  "protocols": {
+    "naive_observation_level": {
+      "n_scores": 3175,
+      "half_width_cycles": 31.526,
+      "test_capped": {
+        "half_width_cycles": 31.52579268327848,
+        "mean_interval_width_cycles": 59.833188824263146,
+        "empirical_coverage": 0.92,
+        "n_samples": 100
+      },
+      "test_uncapped": {
+        "half_width_cycles": 31.52579268327848,
+        "mean_interval_width_cycles": 59.833188824263146,
+        "empirical_coverage": 0.9,
+        "n_samples": 100
+      },
+      "limitation": "Treats 3,175 autocorrelated cycles as independent; effective sample size is much smaller than n=3,175."
+    },
+    "per_engine_last_cycle": {
+      "n_scores": 15,
+      "half_width_cycles": 6.864,
+      "test_capped": {
+        "half_width_cycles": 6.864372253417969,
+        "mean_interval_width_cycles": 13.687963418960571,
+        "empirical_coverage": 0.48,
+        "n_samples": 100
+      },
+      "test_uncapped": {
+        "half_width_cycles": 6.864372253417969,
+        "mean_interval_width_cycles": 13.687963418960571,
+        "empirical_coverage": 0.46,
+        "n_samples": 100
+      },
+      "limitation": "Matches test structure (1 endpoint/engine), but n=15 engines gives high quantile variance; finite-sample level ceil(16*0.9)/15 = 1.0 (max of 15)."
+    },
+    "per_engine_q90_residual": {
+      "n_scores": 15,
+      "half_width_cycles": 45.136,
+      "test_capped": {
+        "half_width_cycles": 45.136070251464865,
+        "mean_interval_width_cycles": 84.03777163028721,
+        "empirical_coverage": 0.99,
+        "n_samples": 100
+      },
+      "test_uncapped": {
+        "half_width_cycles": 45.136070251464865,
+        "mean_interval_width_cycles": 84.03777163028721,
+        "empirical_coverage": 0.99,
+        "n_samples": 100
+      },
+      "limitation": "Conservative engine-grouped bound using each engine's 90th-percentile error; wider intervals than naive obs-level."
+    },
+    "per_engine_max_residual": {
+      "n_scores": 15,
+      "half_width_cycles": 52.935,
+      "test_capped": {
+        "half_width_cycles": 52.934844970703125,
+        "mean_interval_width_cycles": 97.16901670932769,
+        "empirical_coverage": 0.99,
+        "n_samples": 100
+      },
+      "test_uncapped": {
+        "half_width_cycles": 52.934844970703125,
+        "mean_interval_width_cycles": 97.16901670932769,
+        "empirical_coverage": 0.99,
+        "n_samples": 100
+      },
+      "limitation": "Worst-case per-engine bound across full trajectories; very conservative (often overly wide for operational scheduling)."
+    }
+  }
+}

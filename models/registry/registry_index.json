@@ -1,0 +1,35 @@
+{
+  "active_version": "fd001-xgboost-v2.0.0",
+  "models": [
+    {
+      "version": "fd001-mlp_neural-v1.0.0",
+      "subset": "FD001",
+      "algorithm": "mlp_neural",
+      "status": "candidate",
+      "trained_at_utc": "2026-12-27T09:19:34.872083+00:00",
+      "val_rmse": 15.850448234447928,
+      "val_mae": 10.832841364578782,
+      "test_rmse_capped": 15.853224810076037,
+      "test_nasa_score_capped": 662.8792509193595,
+      "model_size_kb": 244.44,
+      "metadata_path": "models/artifacts/FD001/champion_metadata.json",
+      "human_approved": true,
+      "approved_by": "Om Kiran Kadam"
+    },
+    {
+      "version": "fd001-xgboost-v2.0.0",
+      "subset": "FD001",
+      "algorithm": "xgboost",
+      "status": "active",
+      "trained_at_utc": "2026-12-27T12:03:28.743001+00:00",
+      "val_rmse": 15.086150133813403,
+      "val_mae": 10.449244613129279,
+      "test_rmse_capped": 15.828755340149703,
+      "test_nasa_score_capped": 444.4978960655721,
+      "model_size_kb": 594.14,
+      "metadata_path": "models/artifacts/FD001_phase2/champion_metadata.json",
+      "human_approved": true,
+      "approved_by": "Om Kiran Kadam"
+    }
+  ]
+}

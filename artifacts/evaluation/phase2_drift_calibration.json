@@ -1,0 +1,66 @@
+{
+  "phase": "phase2_drift_calibration",
+  "generated_at_utc": "2026-12-27T11:34:38.326024+00:00",
+  "calibrated_thresholds": {
+    "ks_alpha_bonferroni_style": 0.001,
+    "psi_warning": 0.15,
+    "psi_critical": 0.3
+  },
+  "why_phase1_warned": "Phase 1 used ks_alpha=0.01 across 17 correlated sensors without multiple-testing correction; natural finite-sample engine variance across 20 val engines produced mild KS warnings.",
+  "natural_unshifted_folds": [
+    {
+      "seed": 11,
+      "overall_status": "warning_drift",
+      "warn": 3,
+      "crit": 0
+    },
+    {
+      "seed": 22,
+      "overall_status": "warning_drift",
+      "warn": 1,
+      "crit": 0
+    },
+    {
+      "seed": 33,
+      "overall_status": "warning_drift",
+      "warn": 4,
+      "crit": 0
+    },
+    {
+      "seed": 44,
+      "overall_status": "warning_drift",
+      "warn": 4,
+      "crit": 0
+    },
+    {
+      "seed": 55,
+      "overall_status": "warning_drift",
+      "warn": 2,
+      "crit": 0
+    }
+  ],
+  "natural_critical_false_alert_rate": 0.0,
+  "shifted_scenarios": {
+    "mild_shift_0.5sigma": {
+      "overall_status": "critical_drift",
+      "warn": 0,
+      "crit": 3
+    },
+    "moderate_shift_1.0sigma": {
+      "overall_status": "critical_drift",
+      "warn": 0,
+      "crit": 3
+    },
+    "strong_shift_2.5sigma": {
+      "overall_status": "critical_drift",
+      "warn": 0,
+      "crit": 3
+    },
+    "variance_inflation_sensor4": {
+      "overall_status": "critical_drift",
+      "warn": 0,
+      "crit": 1
+    }
+  },
+  "distinction_note": "Input drift reflects sensor distribution shifts only; confirmed performance degradation requires ground-truth RUL labels."
+}

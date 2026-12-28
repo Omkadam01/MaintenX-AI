@@ -1,0 +1,71 @@
+{
+  "seed": 42,
+  "seq_len": 30,
+  "device": "cuda",
+  "pytorch_version": "2.11.0+cu130",
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "source": "Kaggle Notebook (T4 GPU) — maintenx-ai-temporal-deep-learning_(1).ipynb",
+  "split_protocol": "3way_engine_grouped_lifespan_quartile_stratified (70 train / 15 sel-val / 15 cal, 0 overlap)",
+  "results": [
+    {
+      "model": "gru_seq",
+      "train_seconds": 21.23,
+      "val_metrics_obs": {
+        "rmse": 13.815315904077053,
+        "mae": 9.54176026527382,
+        "r2": 0.8904920241111282,
+        "nasa_score": 11128.037350697648
+      },
+      "cal_metrics_obs": {
+        "rmse": 14.70271900710193,
+        "mae": 10.73848484824023,
+        "r2": 0.8749453451663152,
+        "nasa_score": 12335.593147898599
+      },
+      "test_metrics_last_cycle_capped": {
+        "rmse": 14.083711648228348,
+        "mae": 10.491773629188538,
+        "r2": 0.876483624090753,
+        "nasa_score": 409.53073742320043
+      },
+      "test_metrics_last_cycle_uncapped": {
+        "rmse": 15.225208714194515,
+        "mae": 11.561773629188538,
+        "r2": 0.865764629598677,
+        "nasa_score": 440.5459995880959
+      },
+      "conformal_half_width": 25.057788848876953,
+      "conformal_test_coverage": 0.92
+    },
+    {
+      "model": "cnn1d_seq",
+      "train_seconds": 14.88,
+      "val_metrics_obs": {
+        "rmse": 18.620577452629206,
+        "mae": 14.06898201274777,
+        "r2": 0.8010653649309561,
+        "nasa_score": 22672.275024898285
+      },
+      "cal_metrics_obs": {
+        "rmse": 21.211922006437046,
+        "mae": 16.631416706719737,
+        "r2": 0.7397057403519496,
+        "nasa_score": 32255.964824636263
+      },
+      "test_metrics_last_cycle_capped": {
+        "rmse": 19.733118674728058,
+        "mae": 14.584693632125855,
+        "r2": 0.7575167486539822,
+        "nasa_score": 1226.7889710498378
+      },
+      "test_metrics_last_cycle_uncapped": {
+        "rmse": 20.915232263794714,
+        "mae": 15.654693632125854,
+        "r2": 0.7466821231617724,
+        "nasa_score": 1284.2327445370477
+      },
+      "conformal_half_width": 34.11238098144531,
+      "conformal_test_coverage": 0.92
+    }
+  ]
+}

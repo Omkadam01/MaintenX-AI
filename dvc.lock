@@ -1,0 +1,102 @@
+schema: '2.0'
+stages:
+  acquire_data:
+    cmd: python -m src.data.acquire --verify-only --subsets FD001
+    deps:
+    - path: configs/default.yaml
+      hash: md5
+      md5: b7a61a0d6bb8b30f98a0bcca75dff11d
+      size: 2439
+    - path: src/data/acquire.py
+      hash: md5
+      md5: 611fff1046415292a2828295c974e9c0
+      size: 8952
+    outs:
+    - path: data/manifests/dataset_provenance.json
+      hash: md5
+      md5: a865c874fa8b258a6d5a11291d9fa98f
+      size: 1213
+  audit_and_split:
+    cmd: python -m src.data.audit --subsets FD001
+    deps:
+    - path: configs/default.yaml
+      hash: md5
+      md5: b7a61a0d6bb8b30f98a0bcca75dff11d
+      size: 2439
+    - path: src/data/audit.py
+      hash: md5
+      md5: 9cfa976c34673f8ca006f8346ad4fd8d
+      size: 8350
+    - path: src/data/loader.py
+      hash: md5
+      md5: 3eef446a81dc559e4ab39b1851d68a5c
+      size: 5926
+    - path: src/data/split.py
+      hash: md5
+      md5: 455d45a58a64d771280e83cd419feab1
+      size: 3538
+    outs:
+    - path: artifacts/eda/audit_FD001.json
+      hash: md5
+      md5: f8ab20ad47eaa00b3c5d1c728d568fa6
+      size: 11012
+    - path: data/manifests/split_FD001.json
+      hash: md5
+      md5: aa0ed4f14837eda77698df9cf2f25053
+      size: 1342
+  train_and_evaluate:
+    cmd: python -m src.models.train --subset FD001
+    deps:
+    - path: configs/default.yaml
+      hash: md5
+      md5: b7a61a0d6bb8b30f98a0bcca75dff11d
+      size: 2439
+    - path: data/manifests/split_FD001.json
+      hash: md5
+      md5: aa0ed4f14837eda77698df9cf2f25053
+      size: 1342
+    - path: src/evaluation/metrics.py
+      hash: md5
+      md5: 250c44052ac38a1528c87bfe8dcb945e
+      size: 6466
+    - path: src/features/engineering.py
+      hash: md5
+      md5: f50c172bb1822b4d459c4353c92f4c0b
+      size: 8303
+    - path: src/models/train.py
+      hash: md5
+      md5: fed5f446be0493700f884c2264a5c7cd
+      size: 28995
+    outs:
+    - path: artifacts/evaluation/experiment_results_FD001.json
+      hash: md5
+      md5: 6442c3dfc4a79250b7e769eed64ab3d2
+      size: 47172
+    - path: models/artifacts/FD001/champion_metadata.json
+      hash: md5
+      md5: 3ceee9e769e2422c22e22b9f087ae5e8
+      size: 8049
+    - path: models/registry/registry_index.json
+      hash: md5
+      md5: 5a2778c3b870e9a7521bfb5a500c907b
+      size: 590
+  drift_verification:
+    cmd: python -m scripts.run_drift_test
+    deps:
+    - path: models/artifacts/FD001/champion_metadata.json
+      hash: md5
+      md5: 3ceee9e769e2422c22e22b9f087ae5e8
+      size: 8049
+    - path: scripts/run_drift_test.py
+      hash: md5
+      md5: 21319b2387c2e6da00beb61c06561f4c
+      size: 2938
+    - path: src/monitoring/drift.py
+      hash: md5
+      md5: 76688f583a7698113368f065daff9917
+      size: 3775
+    outs:
+    - path: artifacts/evaluation/drift_test_report.json
+      hash: md5
+      md5: 2c27b37e2df589071531faaf0e234c2d
+      size: 12553

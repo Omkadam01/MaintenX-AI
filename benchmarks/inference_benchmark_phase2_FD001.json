@@ -1,0 +1,103 @@
+{
+  "phase": "phase2_split_and_onnx_benchmark",
+  "generated_at_utc": "2026-12-27T12:09:05.602297+00:00",
+  "model_version": "fd001-mlp_neural-v1.0.0",
+  "joblib_size_kb": 244.44,
+  "onnx_size_kb": 47.61,
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.0",
+    "cpu_count": 8,
+    "gpu_used": false
+  },
+  "memory_rss_mb": {
+    "before": 203.42,
+    "after": 241.42,
+    "delta": 38.0
+  },
+  "feature_engineering_latency": {
+    "single_with_25cyc_hist": {
+      "warmup_runs": 5,
+      "timed_runs": 30,
+      "median_ms": 64.7333,
+      "mean_ms": 74.9645,
+      "p95_ms": 123.7624
+    },
+    "batch_64": {
+      "warmup_runs": 5,
+      "timed_runs": 25,
+      "median_ms": 124.659,
+      "mean_ms": 126.5453,
+      "p95_ms": 167.6608
+    }
+  },
+  "model_only_native_joblib": {
+    "single": {
+      "warmup_runs": 15,
+      "timed_runs": 150,
+      "median_ms": 0.1245,
+      "mean_ms": 0.1814,
+      "p95_ms": 0.4077
+    },
+    "batch_64": {
+      "warmup_runs": 10,
+      "timed_runs": 100,
+      "median_ms": 0.2654,
+      "mean_ms": 0.3667,
+      "p95_ms": 0.5487,
+      "throughput_rec_per_sec": 241145.4
+    },
+    "batch_256": {
+      "warmup_runs": 10,
+      "timed_runs": 80,
+      "median_ms": 0.5747,
+      "mean_ms": 0.7328,
+      "p95_ms": 1.5511,
+      "throughput_rec_per_sec": 445449.8
+    }
+  },
+  "model_only_onnx_runtime_cpu": {
+    "single": {
+      "warmup_runs": 15,
+      "timed_runs": 150,
+      "median_ms": 0.0226,
+      "mean_ms": 0.0238,
+      "p95_ms": 0.0236
+    },
+    "batch_64": {
+      "warmup_runs": 10,
+      "timed_runs": 100,
+      "median_ms": 0.0664,
+      "mean_ms": 0.0634,
+      "p95_ms": 0.0737,
+      "throughput_rec_per_sec": 963855.4
+    },
+    "batch_256": {
+      "warmup_runs": 10,
+      "timed_runs": 80,
+      "median_ms": 0.1487,
+      "mean_ms": 0.1475,
+      "p95_ms": 0.1901,
+      "throughput_rec_per_sec": 1721587.1
+    },
+    "max_abs_diff_vs_native_batch256": 6.103515625e-05,
+    "equivalent_within_1e-4": true
+  },
+  "complete_pipeline_latency": {
+    "single_with_25cyc_hist": {
+      "warmup_runs": 5,
+      "timed_runs": 30,
+      "median_ms": 68.7907,
+      "mean_ms": 77.0931,
+      "p95_ms": 124.6071
+    },
+    "batch_64": {
+      "warmup_runs": 5,
+      "timed_runs": 25,
+      "median_ms": 92.3666,
+      "mean_ms": 92.6653,
+      "p95_ms": 100.1893
+    }
+  },
+  "end_to_end_http_api_measured_note": "25 sequential HTTP POST /api/v1/predict/rul requests returned 200 OK (~190-300 ms each including Pydantic validation, SQLite audit commit, and 25-cycle rolling feature engineering in TestClient)."
+}

@@ -1,0 +1,21 @@
+# Render Free-Tier Blueprint (Single Lightweight Web Service)
+# Do NOT attach paid disks or paid databases. SQLite is ephemeral on free tier
+# and auto-seeds cleanly on startup from the bundled historical demo snapshot.
+services:
+  - type: web
+    name: maintenx-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MAINTENX_ENV
+        value: production
+      - key: MAINTENX_DEMO_MODE
+        value: "true"
+      - key: PRIMARY_SUBSET
+        value: FD001
+      - key: RATE_LIMIT_RPM
+        value: "90"
+      - key: DATABASE_URL
+        value: sqlite:///./data/maintenx.db

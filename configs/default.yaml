@@ -1,0 +1,68 @@
+# MaintenX AI — Configuration
+project:
+  name: "MaintenX AI"
+  full_title: "MaintenX AI — Intelligent Asset Reliability & Predictive Maintenance Platform"
+  version: "1.0.0"
+  developer: "Om Kiran Kadam"
+
+dataset:
+  name: "NASA C-MAPSS Turbofan Engine Degradation Simulation"
+  primary_subset: "FD001"
+  subsets: ["FD001", "FD002", "FD003", "FD004"]
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  manifests_dir: "data/manifests"
+  sources:
+    - url: "https://data.nasa.gov/docs/legacy/CMAPSSData.zip"
+      label: "NASA Open Data Portal (Legacy direct ZIP)"
+      type: "zip"
+    - url: "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip"
+      label: "PHM Society S3 Mirror (Dataset 6 - C-MAPSS)"
+      type: "zip"
+    - url: "https://raw.githubusercontent.com/hankroark/Turbofan-Engine-Degradation/master/CMAPSSData"
+      label: "GitHub Mirror (hankroark/Turbofan-Engine-Degradation)"
+      type: "raw_base"
+    - url: "https://raw.githubusercontent.com/mapr-demos/predictive-maintenance/master/notebooks/jupyter/Dataset/CMAPSSData"
+      label: "GitHub Mirror (mapr-demos/predictive-maintenance)"
+      type: "raw_base"
+  usage_conditions: "NASA Open Data / Public Domain educational and research use. Citation required: Saxena, A., Goebel, K., Simon, D., & Eklund, N. (2008). Damage propagation modeling for aircraft engine run-to-failure simulation. IEEE PHM 2008."
+
+splitting:
+  random_seed: 42
+  val_engine_fraction: 0.20
+  stratify_by_lifespan_quartile: true
+
+features:
+  rul_cap: 125
+  rolling_windows: [5, 10, 20]
+  warning_horizon_cycles: 30
+  critical_horizon_cycles: 15
+  # Constant / near-constant sensors on FD001 are dropped dynamically based on training split ONLY.
+  # Never hardcode drops using test or validation statistics.
+  near_constant_std_threshold: 1.0e-6
+
+modeling:
+  random_seed: 42
+  multi_seed_runs: [42, 123, 2026]
+  sequence_length: 30
+  conformal_alpha: 0.10  # 90% nominal empirical interval coverage
+  promotion_criteria:
+    max_rmse_degradation_pct: 0.0
+    min_improvement_over_baseline_pct: 5.0
+    require_human_approval: true
+
+monitoring:
+  drift_ks_alpha: 0.01
+  drift_psi_warning: 0.10
+  drift_psi_critical: 0.25
+  reference_sample_size: 5000
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+    - "http://localhost:3000"
+  max_batch_size: 500
+  rate_limit_rpm: 120
