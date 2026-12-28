@@ -1,0 +1,20 @@
+# MaintenX AI — Clean Docker Build Context
+.git
+.dvc
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+.coverage
+.env
+data/raw/*.txt
+data/raw/*.zip
+data/raw/*.pdf
+data/*.db
+mlflow_maintenx.db
+mlruns
+mlartifacts
+frontend/node_modules
+frontend/dist
+docs/MaintenX-AI-Presentation.pptx
+models/artifacts/FD001/random_forest.joblib

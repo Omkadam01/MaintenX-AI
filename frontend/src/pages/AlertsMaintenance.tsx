@@ -5,6 +5,7 @@ import { api, fmtNum, healthBadgeClass } from "../lib/api";
 export function AlertsMaintenance() {
   const [alerts, setAlerts] = React.useState<any[]>([]);
   const [records, setRecords] = React.useState<any[]>([]);
+  const [demoMode, setDemoMode] = React.useState<boolean>(false);
   const [assetId, setAssetId] = React.useState("FD001-E001");
   const [actionType, setActionType] = React.useState<"inspection" | "preventive" | "corrective">("inspection");
   const [priority, setPriority] = React.useState<"low" | "medium" | "high" | "critical">("high");
@@ -15,6 +16,7 @@ export function AlertsMaintenance() {
   const load = React.useCallback(() => {
     api.alerts().then((r) => setAlerts(r.alerts ?? [])).catch(() => {});
     api.maintenance().then((r) => setRecords(r.records ?? [])).catch(() => {});
+    api.systemInfo().then((r) => setDemoMode(Boolean(r?.demo_mode))).catch(() => {});
   }, []);
 
   React.useEffect(() => {
@@ -84,7 +86,7 @@ export function AlertsMaintenance() {
                   <p className="mt-1 text-slate-500">{a.message}</p>
                   <div className="mt-2 flex items-center justify-between">
                     <span className="text-[11px] text-slate-400">Status: {a.status}</span>
-                    {a.status === "open" && (
+                    {a.status === "open" && !demoMode && (
                       <button className="btn-secondary py-1 text-[11px]" onClick={() => ack(a.id)}>
                         Acknowledge
                       </button>
@@ -97,6 +99,12 @@ export function AlertsMaintenance() {
         </div>
 
         <div className="space-y-4">
+          {demoMode ? (
+            <div className="card text-xs text-slate-500">
+              <h2 className="mb-1 text-sm font-semibold text-slate-800 dark:text-slate-200">Public Demo Mode (Read-Only)</h2>
+              Alert acknowledgment and creating persistent maintenance work items are disabled for anonymous public visitors (enforced on the backend with HTTP 403). Export CSV, printable HTML/PDF, and JSON reports using the buttons above.
+            </div>
+          ) : (
           <form className="card space-y-3 text-xs" onSubmit={submitMaint}>
             <h2 className="text-sm font-semibold">Log Maintenance Action</h2>
             <div className="grid grid-cols-2 gap-2">
@@ -123,6 +131,7 @@ export function AlertsMaintenance() {
             />
             <button type="submit" className="btn-primary">Create Work Item</button>
           </form>
+          )}
 
           <div className="card space-y-2 text-xs">
             <h2 className="text-sm font-semibold">Maintenance History ({records.length})</h2>

@@ -1,122 +1,84 @@
-# MaintenX AI — Industrial Asset Intelligence & Predictive Maintenance Platform
+<p align="center">
+  <img src="docs/assets/maintenx-logo-dark.svg" alt="MaintenX AI" width="340" />
+</p>
 
-[![CI](https://github.com/Omkadam01/MaintenX-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Omkadam01/MaintenX-AI/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](LICENSE)
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-334155.svg)](requirements-prod.txt)
-[![React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-0d9488.svg)](frontend/)
+<p align="center">
+  <strong>Industrial Asset Intelligence &amp; Predictive Maintenance Platform</strong><br/>
+  <a href="https://maintenx-ai.onrender.com/">Live Demo (Render Free Tier)</a> ·
+  <a href="docs/MaintenX-AI-Technical-Report.pdf">Technical Report (PDF)</a> ·
+  <a href="docs/MaintenX-AI-Presentation.pptx">Presentation (PPTX)</a> ·
+  <a href="docs/MaintenX-AI-Presentation.pdf">Slides (PDF)</a>
+</p>
 
-**Developer:** Om Kiran Kadam  
-**Repository:** [github.com/Omkadam01/MaintenX-AI](https://github.com/Omkadam01/MaintenX-AI)  
-**Dataset:** NASA C-MAPSS Turbofan Engine Degradation Simulation (FD001 primary benchmark; excluded from Git and retrieved reproducibly via `src.data.acquire`)
+<p align="center">
+  <a href="https://github.com/Omkadam01/MaintenX-AI/actions/workflows/ci.yml"><img src="https://github.com/Omkadam01/MaintenX-AI/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f766e.svg" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Python-3.12%2B-334155.svg" alt="Python 3.12+" />
+  <img src="https://img.shields.io/badge/React%20%2B%20TypeScript-Vite-0d9488.svg" alt="React TypeScript" />
+</p>
 
-> **Scope & Safety Notice:** MaintenX AI is an engineering decision-support prototype trained on simulated **NASA C-MAPSS** turbofan degradation data. It is **not** a certified industrial control system, has not been validated on unrelated machinery, and must not automatically control physical equipment.
-
----
-
-## Key Verified Results (`v2.1.0-rc1` — NASA C-MAPSS FD001)
-
-- **Active Served Champion (consistent across API, DB, Registry, MLflow & SHAP):** **`fd001-xgboost-v2.0.0`** (`XGBRegressor`, `594.14 KB`, 3-way engine-grouped split `70/15/15`, `0` overlap) — Sel-Val RMSE **15.09**, Cal RMSE **17.43**, historical FD001 Test RMSE **15.83** (cap 125) / **17.07** (uncapped), independent split-conformal **±31.53 cycles**.
-- **Offline Temporal Research Leader (Kaggle T4 GPU):** **`gru_seq`** (`gru_seq_fd001.pt`) — Sel-Val RMSE **13.82**, Cal RMSE **14.70**, Test RMSE **14.08** (cap) / **15.23** (uncap), NASA PHM score **409.5**, independent conformal **±25.06 cycles (92.0% test coverage)**.
-- **Vectorized NumPy Serving Speedup:** Shift-centered causal rolling features (`src/features/engineering_fast.py`, `max_abs_diff = 5.96e-07`, causal diff `0.00e+00`) cut end-to-end HTTP `POST /api/v1/predict/rul` latency (25-cycle history + Pydantic + SQLite commit) from `~190–300 ms` down to **`31.70 ms` median / `44.55 ms` P95** (`cold_start: 57.11 ms`, RSS `192 → 204 MB`).
-- **Practical Workflows:** Compatible CSV ingestion (strict 26-column schema check, safely rejects unrelated machinery CSVs, `persisted: false`), historical sensor replay (zero future RUL exposure), hypothetical What-If policy explorer, exportable CSV / Printable HTML-PDF / JSON reports, KS/PSI drift monitoring, and bounded public demo mode (`MAINTENX_DEMO_MODE=true`).
-- **Verified Quality & CI:** **28 / 28** local `pytest` tests passed; GitHub Actions (`frontend-check`, `backend-tests`, `docker-compose-smoke`) **3 / 3 passing** on `ubuntu-latest`.
-
-> **License:** Original MaintenX AI software is licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for NASA C-MAPSS provenance and third-party notices, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+> **Scope & Safety Notice:** MaintenX AI is an engineering decision-support prototype trained on simulated **NASA C-MAPSS** turbofan degradation data (`FD001`). It is **not** a certified industrial control system, has not been validated on unrelated machinery, and must not automatically control physical equipment.
 
 ---
 
-## Quickstart (Local Windows / Linux)
+## Key Verified Results (`v2.1.0-rc1` — 3-Way Split `70 / 15 / 15`, `0` Overlap)
 
-```powershell
-# 1. Install core Python dependencies
-pip install -r requirements.txt
+| Role | Model | Sel-Val RMSE (obs) | Cal RMSE (obs) | Historical Test RMSE (cap 125) | Historical Test RMSE (uncap) |
+|---|---|---:|---:|---:|---:|
+| **Active Served Champion** | **`fd001-xgboost-v2.0.0`** | **15.09** | **17.43** | **15.83** | 17.07 |
+| **Offline Research Leader** | `gru_seq` *(Kaggle T4 GPU)* | **13.82** | **14.70** | **14.08** | **15.23** |
+| Baseline | `baseline_ridge` | 15.42 | 18.90 | 17.41 | 18.65 |
+| Baseline | `baseline_median` | 45.14 | 44.27 | 49.20 | 49.82 |
 
-# 2. Acquire & verify NASA C-MAPSS dataset (all 4 subsets)
-python -m src.data.acquire --subsets FD001 FD002 FD003 FD004
+> **Test-Set Reuse Disclosure:** Official `FD001` test (100 engines) was previously observed in Phase 1; Phase 2/3 test metrics are historical benchmark comparisons, not a newly unseen blind test.
 
-# 3. Audit dataset & create engine-grouped split manifest
-python -m src.data.audit --subsets FD001
+- **Inference Speedup:** Shift-centered vectorized NumPy (`src/features/engineering_fast.py`, `max |diff| = 5.96e-07`, causal diff `0.00e+00`) cut end-to-end HTTP `POST /api/v1/predict/rul` latency (25-cyc history + SQLite) from `~190–300 ms` to **`31.70 ms` median / `44.55 ms` P95** (`cold_start: 57.11 ms`, RSS `192 → 204 MB`).
+- **Uncertainty & Risk:** Independent 90% split-conformal intervals (`±31.53 cyc` XGBoost, `±25.06 cyc` GRU, `92%` test cov); separate `XGBClassifier` risk model (`≤30 cyc`: Test ROC-AUC **`0.988`**, F1 **`0.870`**).
+- **Drift Calibration:** Bonferroni-tightened KS/PSI yields **`0/5` natural critical false alerts** and detects `100%` of `+0.5σ`, `+1.0σ`, `+2.5σ`, and variance-inflation shifts.
+- **Public Demo Security:** `MAINTENX_DEMO_MODE=true` blocks all persistent mutations (`HTTP 403`), rate limiter (`90 RPM`), strict CSV compatibility check (`persisted: false`), `0` secrets across 129 files.
 
-# 4. Train, evaluate, register champion, compute conformal intervals & SHAP/importance
-python -m src.models.train --subset FD001
+---
 
-# 5. Verify drift detector & run CPU inference benchmark
-python -m scripts.run_drift_test
-python -m benchmarks.benchmark_inference --subset FD001
+## Core Capabilities
 
-# 6. Run automated unit & integration tests
-python -m pytest tests/ -v
+- **Operations Overview & Asset Explorer:** 100 historical NASA C-MAPSS FD001 trajectories with predicted RUL, uncertainty intervals, and sensor histories.
+- **RUL Forecasting & Sensor Replay:** Live XGBoost inference and step-by-step historical replay with zero future RUL exposure.
+- **Compatible CSV Ingestion:** Downloadable 30-row sample CSV, strict 26-column schema validation, safe rejection of unrelated machinery data, zero persistence.
+- **What-If Planner & Exportable Reports:** Hypothetical policy/cost explorer plus one-click CSV, Printable HTML/PDF, and JSON fleet exports.
+- **MLOps, Drift & SHAP Explainability:** Model registry provenance, calibrated drift detection, and SHAP TreeExplainer values computed directly on active `fd001-xgboost-v2.0.0`.
 
-# 7. Start FastAPI backend (SQLite dev mode, auto-seeds 100 C-MAPSS assets)
-uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+---
 
-# 8. Start React + TypeScript frontend (requires Node.js 20+)
-cd frontend
-npm install
-npm run dev
-```
-
-Or run steps 2–6 in one command:
-```powershell
-./scripts/run_all.ps1
-```
-
-### Docker Compose (Backend + Frontend + PostgreSQL)
+## Quickstart
 
 ```bash
-cp .env.example .env
-docker compose up --build
+# Local development (CPU-only)
+pip install -r requirements.txt
+python -m src.data.acquire --subsets FD001
+python -m pytest tests/ -v
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+
+# Frontend (separate terminal)
+cd frontend && npm install && npm run dev
 ```
-- API & Swagger docs: `http://localhost:8000/docs`
-- Prometheus metrics: `http://localhost:8000/metrics`
-- Frontend UI: `http://localhost:3000`
 
----
-
-## Repository Structure
-
-```text
-maintenx-ai/
-├── backend/app/          # FastAPI REST API, SQLAlchemy models, Pydantic schemas
-├── frontend/src/         # React + TypeScript + Tailwind CSS (10 pages)
-├── src/
-│   ├── data/             # acquire.py, loader.py, split.py, audit.py
-│   ├── features/         # Causal TabularFeaturePipeline & sequence builder
-│   ├── models/           # train.py, optional train_torch_seq.py
-│   ├── evaluation/       # Regression, classification, NASA PHM score, conformal
-│   ├── inference/        # MaintenXPredictor real artifact serving engine
-│   └── monitoring/       # KS-test + PSI input drift detection
-├── configs/              # Versioned experiment config (default.yaml)
-├── data/manifests/       # Dataset SHA-256 provenance & split_FD001.json
-├── models/               # Saved artifacts & registry_index.json
-├── artifacts/            # EDA, evaluation reports, plots, explainability JSON
-├── benchmarks/           # Reproducible CPU inference benchmark
-├── scripts/              # run_drift_test.py, run_all.ps1
-├── tests/                # Unit (leakage/metrics/drift) & FastAPI integration tests
-├── docs/                 # 18 comprehensive technical & interview docs
-├── dvc.yaml              # Reproducible DVC-compatible pipeline DAG
-├── docker-compose.yml    # PostgreSQL + FastAPI + Nginx React frontend
-└── .github/workflows/    # GitHub Actions CI workflow
+### Single-Service Docker (Same Architecture as Render Free Tier)
+```bash
+docker build -t maintenx-ai .
+docker run -p 8000:8000 maintenx-ai
 ```
 
 ---
 
-## Documentation Index
+## Documentation & Deliverables
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Dataset Audit](docs/DATASET_AUDIT.md)
-- [Data Licenses & Citations](docs/DATA_LICENSES.md)
-- [ML Methodology](docs/ML_METHODOLOGY.md)
-- [Experimental Results](docs/EXPERIMENTAL_RESULTS.md)
-- [Model Card](docs/MODEL_CARD.md)
-- [MLOps Workflow](docs/MLOPS_WORKFLOW.md)
-- [API Reference](docs/API_REFERENCE.md)
-- [Deployment Guide](docs/DEPLOYMENT.md)
-- [Security Controls](docs/SECURITY.md)
-- [Test Results](docs/TEST_RESULTS.md)
-- [Inference Benchmarks](docs/BENCHMARKS.md)
-- [Known Limitations](docs/LIMITATIONS.md)
-- [Demo Runbook](docs/DEMO_RUNBOOK.md)
-- [Interview Preparation (32 Q&A)](docs/INTERVIEW_PREPARATION.md)
-- [Resume Bullets (Role-Specific)](docs/RESUME_BULLETS.md)
-- [AI Assistance Disclosure](docs/AI_ASSISTANCE_DISCLOSURE.md)
+- **[Technical Report (PDF)](docs/MaintenX-AI-Technical-Report.pdf)** · [Editable Source (MD)](docs/MaintenX-AI-Technical-Report.md)
+- **[Project Presentation (PPTX)](docs/MaintenX-AI-Presentation.pptx)** · [Slides (PDF)](docs/MaintenX-AI-Presentation.pdf)
+- **[Demo Video Script & Storyboard](docs/DEMO_VIDEO_SCRIPT.md)**
+- **[Architecture](docs/ARCHITECTURE.md)** · **[Product Roadmap](docs/PRODUCT_ROADMAP.md)** · **[Security Policy](SECURITY.md)** · **[Contributing](CONTRIBUTING.md)** · **[Third-Party Notices](THIRD_PARTY_NOTICES.md)**
+- **[Dataset Provenance](data/manifests/dataset_provenance.json)** · **[Phase 4 Performance Report](docs/PHASE4_PERFORMANCE_REPORT.md)** · **[Phase 4 Test Report](docs/PHASE4_TEST_REPORT.md)**
+
+## License
+
+Original MaintenX AI software is licensed under the **[MIT License](LICENSE)** (`Copyright (c) 2026 Om Kiran Kadam`).  
+NASA C-MAPSS data is excluded from Git and retrieved reproducibly—see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for citation and dependency notices.

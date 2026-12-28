@@ -63,12 +63,12 @@ export function Shell({ activePage, onNavigate, modelStatus, darkMode, onToggleT
   const navContent = (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-2.5 border-b border-slate-200 px-4 py-4 dark:border-slate-800">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-tealx-700 text-white font-bold tracking-tight">
-          MX
-        </div>
+        <img src="/favicon.svg" alt="MaintenX AI logo" className="h-9 w-9 shrink-0 rounded-lg" />
         <div>
-          <div className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">MaintenX AI</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">Asset Reliability Platform</div>
+          <div className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
+            Mainten<span className="text-tealx-600 dark:text-tealx-500">X</span> AI
+          </div>
+          <div className="text-[10.5px] text-slate-500 dark:text-slate-400">Industrial Asset Intelligence</div>
         </div>
       </div>
 

@@ -39,11 +39,18 @@ export function ModelRegistry({ onPromoted }: { onPromoted: () => void }) {
       {msg && <div className="card border-tealx-600/40 text-xs text-tealx-500">{msg}</div>}
 
       <div className="card">
-        <h2 className="mb-2 text-sm font-semibold">Registered Models</h2>
-        <div className="mb-3 flex flex-wrap gap-2 text-xs">
-          <input value={approver} onChange={(e) => setApprover(e.target.value)} placeholder="Approved by" className="rounded border border-slate-300 bg-transparent px-2.5 py-1.5 dark:border-slate-700" />
-          <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Promotion reason" className="min-w-[260px] flex-1 rounded border border-slate-300 bg-transparent px-2.5 py-1.5 dark:border-slate-700" />
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold">Registered Models</h2>
+          {data?.demo_mode && (
+            <span className="badge-neutral">Read-Only Public Demo (promotion disabled on server)</span>
+          )}
         </div>
+        {!data?.demo_mode && (
+          <div className="mb-3 flex flex-wrap gap-2 text-xs">
+            <input value={approver} onChange={(e) => setApprover(e.target.value)} placeholder="Approved by" className="rounded border border-slate-300 bg-transparent px-2.5 py-1.5 dark:border-slate-700" />
+            <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Promotion reason" className="min-w-[260px] flex-1 rounded border border-slate-300 bg-transparent px-2.5 py-1.5 dark:border-slate-700" />
+          </div>
+        )}
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-200 text-slate-500 dark:border-slate-800">
@@ -54,7 +61,7 @@ export function ModelRegistry({ onPromoted }: { onPromoted: () => void }) {
                 <th className="py-2 pr-3">Val RMSE</th>
                 <th className="py-2 pr-3">Test RMSE</th>
                 <th className="py-2 pr-3">Size (KB)</th>
-                <th className="py-2">Action</th>
+                {!data?.demo_mode && <th className="py-2">Action</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
@@ -68,11 +75,13 @@ export function ModelRegistry({ onPromoted }: { onPromoted: () => void }) {
                   <td className="py-2 pr-3">{fmtNum(m.val_rmse)}</td>
                   <td className="py-2 pr-3">{fmtNum(m.test_rmse_capped)}</td>
                   <td className="py-2 pr-3">{fmtNum(m.model_size_kb, 1)}</td>
-                  <td className="py-2">
-                    <button className="btn-secondary py-1 text-xs" onClick={() => promote(m.version)}>
-                      {m.status === "active" ? "Reload" : "Approve & Promote"}
-                    </button>
-                  </td>
+                  {!data?.demo_mode && (
+                    <td className="py-2">
+                      <button className="btn-secondary py-1 text-xs" onClick={() => promote(m.version)}>
+                        {m.status === "active" ? "Reload" : "Approve & Promote"}
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

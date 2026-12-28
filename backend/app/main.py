@@ -496,14 +496,23 @@ def predict_batch(payload: BatchPredictRequest, db: Session = Depends(get_db)) -
 def list_models() -> Dict[str, Any]:
     index_path = settings.registry_dir / "registry_index.json"
     if not index_path.exists():
-        return {"active_version": None, "models": [], "experiment_comparison": None}
+        return {"active_version": None, "models": [], "phase2_experiment": None, "temporal_results": None, "experiment_comparison": None}
     reg = json.loads(index_path.read_text(encoding="utf-8"))
-    exp_path = settings.artifacts_dir / "evaluation" / f"experiment_results_{settings.primary_subset}.json"
-    exp = json.loads(exp_path.read_text(encoding="utf-8")) if exp_path.exists() else None
+    eval_dir = settings.artifacts_dir / "evaluation"
+    p2_path = eval_dir / f"phase2_results_{settings.primary_subset}.json"
+    tmp_path = eval_dir / f"temporal_results_{settings.primary_subset}.json"
+    exp_path = eval_dir / f"experiment_results_{settings.primary_subset}.json"
     return {
         "active_version": reg.get("active_version"),
+        "demo_mode": settings.demo_mode,
         "models": reg.get("models", []),
-        "experiment_comparison": exp,
+        "phase2_experiment": json.loads(p2_path.read_text(encoding="utf-8")) if p2_path.exists() else None,
+        "temporal_results": json.loads(tmp_path.read_text(encoding="utf-8")) if tmp_path.exists() else None,
+        "experiment_comparison": json.loads(exp_path.read_text(encoding="utf-8")) if exp_path.exists() else None,
+        "test_reuse_disclosure": (
+            "The official NASA C-MAPSS FD001 test partition (100 engines) was previously observed in Phase 1. "
+            "All Phase 2/3 FD001 test metrics are historical benchmark comparisons, not a newly unseen blind test set."
+        ),
     }
 
 
@@ -564,18 +573,27 @@ def get_monitoring_summary(db: Session = Depends(get_db)) -> Dict[str, Any]:
 
     drift_demo_path = settings.artifacts_dir / "evaluation" / "drift_test_report.json"
     drift_demo = json.loads(drift_demo_path.read_text(encoding="utf-8")) if drift_demo_path.exists() else None
+    drift_cal_path = settings.artifacts_dir / "evaluation" / "phase2_drift_calibration.json"
+    drift_cal = json.loads(drift_cal_path.read_text(encoding="utf-8")) if drift_cal_path.exists() else None
 
+    bench_p4_path = settings.benchmarks_dir / "phase4_performance_report.json"
+    bench_p4 = json.loads(bench_p4_path.read_text(encoding="utf-8")) if bench_p4_path.exists() else None
+    bench_p3_path = settings.benchmarks_dir / f"inference_benchmark_phase3_{settings.primary_subset}.json"
+    bench_p3 = json.loads(bench_p3_path.read_text(encoding="utf-8")) if bench_p3_path.exists() else None
     bench_path = settings.benchmarks_dir / f"inference_benchmark_{settings.primary_subset}.json"
     bench = json.loads(bench_path.read_text(encoding="utf-8")) if bench_path.exists() else None
 
     return {
         "model_ready": predictor.is_ready,
         "active_model_version": predictor.metadata["version"] if predictor.metadata else None,
+        "active_model_algorithm": predictor.metadata["champion_model"] if predictor.metadata else None,
+        "environment": settings.environment,
         "total_predictions_logged": total_preds,
         "recent_latency_ms": {
             "median": round(float(np.median(latencies)), 3) if latencies else None,
             "p95": round(float(np.percentile(latencies, 95)), 3) if latencies else None,
             "sample_count": len(latencies),
+            "note": "Small runtime sample counts are observational only, not statistically significant cloud median/P95 SLAs.",
         },
         "prediction_distribution_recent": {
             "mean_rul": round(float(np.mean(rul_vals)), 2) if rul_vals else None,
@@ -583,11 +601,15 @@ def get_monitoring_summary(db: Session = Depends(get_db)) -> Dict[str, Any]:
             "min_rul": round(float(np.min(rul_vals)), 2) if rul_vals else None,
             "max_rul": round(float(np.max(rul_vals)), 2) if rul_vals else None,
         },
+        "phase4_benchmark_local": bench_p4,
+        "phase3_xgb_benchmark_local": bench_p3,
+        "historical_mlp_benchmark_local": bench,
+        "drift_calibration_report": drift_cal,
         "drift_verification_report": drift_demo,
         "inference_benchmark": bench,
         "distinction_note": (
-            "Monitoring separates (1) input sensor distribution drift, (2) prediction distribution drift, "
-            "and (3) confirmed model performance degradation (which requires delayed ground-truth failure labels)."
+            "Monitoring strictly separates (1) local hardware benchmarks, (2) live runtime telemetry, "
+            "(3) simulated drift tests, and (4) confirmed model performance degradation (requires ground-truth labels)."
         ),
     }
 

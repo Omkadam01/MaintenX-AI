@@ -22,10 +22,10 @@ export function Explainability() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold">Model Explainability ({data.model_class})</h1>
+        <h1 className="text-xl font-semibold">Explainable AI — Active XGBoost SHAP</h1>
         <p className="text-xs text-slate-500">
           {useShap
-            ? `SHAP TreeExplainer mean |SHAP| computed over ${data.shap_sample_size} validation samples.`
+            ? `SHAP TreeExplainer mean |SHAP| computed directly on active model fd001-xgboost-v2.0.0 (XGBRegressor) over ${data.shap_sample_size} selection-validation samples.`
             : `Feature importance method: ${data.importance_method}`}
         </p>
       </div>
