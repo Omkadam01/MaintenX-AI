@@ -16,7 +16,7 @@ import platform
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict
 
 import joblib
 import numpy as np

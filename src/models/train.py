@@ -32,7 +32,7 @@ import platform
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Tuple
+from typing import Any, Callable, Dict, List
 
 import joblib
 import lightgbm as lgb
@@ -40,7 +40,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 import xgboost as xgb
 import yaml
 from sklearn.dummy import DummyRegressor
@@ -365,9 +364,6 @@ def train_pipeline(config_path: str = "configs/default.yaml", subset: str = "FD0
 
     y_train = train_feat_df["rul"].to_numpy(dtype=np.float64)
     y_val = val_feat_df["rul"].to_numpy(dtype=np.float64)
-
-    # Also build validation last-observation proxy (for fair comparison intuition)
-    val_last_mask = val_feat_df.groupby("unit_nr")["cycle"].transform("max") == val_feat_df["cycle"]
 
     # Save reference feature statistics for drift monitoring (from dev_train_df ONLY)
     raw_ref_cols = pipeline.active_raw_op_cols + pipeline.active_raw_sensor_cols

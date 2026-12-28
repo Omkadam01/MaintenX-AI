@@ -95,7 +95,7 @@ def main() -> None:
     # Check XGBoost ONNX export availability (do NOT conflate with MLP ONNX!)
     xgb_onnx: Dict = {"available": False, "note": "Phase 1/2 ONNX speedup (5.5x) belonged to MLPRegressor, NOT XGBoost."}
     try:
-        import onnxmltools  # type: ignore
+        import onnxmltools  # noqa: F401
         xgb_onnx["onnxmltools_installed"] = True
     except Exception:
         xgb_onnx["onnxmltools_installed"] = False

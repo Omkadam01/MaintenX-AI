@@ -60,7 +60,6 @@ def main(subset: str = "FD001") -> None:
 
     # Variance inflation scenario (2x noise on sensor_4)
     cur_var = {c: list(v) for c, v in base_cur.items()}
-    s4_mean = ref["stats"]["sensor_4"]["mean"]
     s4_std = ref["stats"]["sensor_4"]["std"]
     cur_var["sensor_4"] = (np.asarray(cur_var["sensor_4"]) + rng.normal(0, 1.5 * s4_std, size=len(cur_var["sensor_4"]))).tolist()
     rep_var = evaluate_input_drift(ref["sample_values"], cur_var, ks_alpha=ks_alpha, psi_warning=psi_warn, psi_critical=psi_crit)

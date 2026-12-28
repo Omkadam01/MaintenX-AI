@@ -17,12 +17,12 @@ sqlalchemy>=2.0
 prometheus-client>=0.20
 httpx>=0.27
 pytest>=8.3
+psycopg2-binary>=2.9
 
-# Optional MLOps / Optimization / Postgres (install as needed)
+# Optional MLOps / Optimization (install as needed)
 # mlflow>=2.16
 # dvc>=3.50
 # onnx>=1.16
 # onnxruntime>=1.19
 # skl2onnx>=1.17
-# psycopg2-binary>=2.9
 # torch>=2.4  # Optional for Linux/Colab GPU sequence training (src/models/train_torch_seq.py)

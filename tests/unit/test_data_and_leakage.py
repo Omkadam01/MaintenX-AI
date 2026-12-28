@@ -12,7 +12,6 @@ from src.data.loader import OP_SETTING_COLS, SENSOR_COLS, compute_train_rul, loa
 from src.data.split import create_engine_grouped_split
 from src.evaluation.metrics import (
     calibrate_split_conformal,
-    compute_regression_metrics,
     evaluate_conformal_interval,
     nasa_phm_score,
 )
