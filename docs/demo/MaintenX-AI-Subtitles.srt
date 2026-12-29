@@ -1,0 +1,207 @@
+1
+00:00:01,400 --> 00:00:06,098
+Every industrial machine tells a story. Hidden within its operating signals
+
+2
+00:00:06,098 --> 00:00:10,484
+are patterns of wear, degradation, and emerging risk. The challenge is
+
+3
+00:00:10,484 --> 00:00:13,616
+understanding those signals before failure occurs.
+
+4
+00:00:15,216 --> 00:00:19,451
+Industrial equipment does not always fail without warning. Changes in its
+
+5
+00:00:19,451 --> 00:00:23,802
+operating conditions can reveal early signs of degradation. Yet traditional
+
+6
+00:00:23,802 --> 00:00:28,212
+maintenance often depends on fixed schedules or interventions after problems
+
+7
+00:00:28,212 --> 00:00:32,621
+appear. This can make it difficult to determine which assets need attention,
+
+8
+00:00:32,621 --> 00:00:36,624
+when inspections should occur, and how uncertain those decisions are.
+
+9
+00:00:38,024 --> 00:00:42,424
+Introducing MaintenX AI — an open-source industrial asset intelligence
+
+10
+00:00:42,424 --> 00:00:46,888
+platform designed to transform historical equipment operating data into
+
+11
+00:00:46,888 --> 00:00:51,791
+actionable maintenance insights. Built as a decision-support prototype on NASA
+
+12
+00:00:51,791 --> 00:00:56,506
+C-MAPSS simulated turbofan degradation data, it brings predictive modeling,
+
+13
+00:00:56,506 --> 00:01:00,969
+uncertainty estimation, explainability, and maintenance planning into a
+
+14
+00:01:00,969 --> 00:01:02,792
+unified engineering workflow.
+
+15
+00:01:04,192 --> 00:01:09,253
+MaintenX validates compatible sensor observations and transforms them into
+
+16
+00:01:09,253 --> 00:01:14,177
+causal temporal features using vectorized NumPy operations. Its deployed
+
+17
+00:01:14,177 --> 00:01:18,828
+XGBoost model estimates remaining useful life, while a separate risk
+
+18
+00:01:18,828 --> 00:01:23,684
+classifier evaluates near-term failure risk. Split-conformal prediction
+
+19
+00:01:23,684 --> 00:01:28,745
+intervals communicate uncertainty, and monitoring tools powered by MLflow,
+
+20
+00:01:28,745 --> 00:01:32,848
+DVC, and FastAPI help reveal changes in the underlying data.
+
+21
+00:01:34,348 --> 00:01:39,113
+The Operations Overview consolidates condition across one hundred historical
+
+22
+00:01:39,113 --> 00:01:43,565
+NASA C-MAPSS assets, helping engineers identify higher-risk engines and
+
+23
+00:01:43,565 --> 00:01:47,452
+inspect individual sensor histories inside the Asset Explorer.
+
+24
+00:01:48,552 --> 00:01:52,893
+Inside RUL Forecasting, every inference request runs against the active
+
+25
+00:01:52,893 --> 00:01:57,417
+XGBoost champion. Rather than presenting a single estimate as a certainty,
+
+26
+00:01:57,417 --> 00:02:02,124
+MaintenX returns an uncertainty interval alongside the failure-risk score and
+
+27
+00:02:02,124 --> 00:02:03,408
+maintenance advisory.
+
+28
+00:02:04,508 --> 00:02:09,065
+Historical Sensor Replay streams recorded NASA C-MAPSS cycles sequentially
+
+29
+00:02:09,065 --> 00:02:13,868
+with zero future target exposure, showing how evolving sensor trends relate to
+
+30
+00:02:13,868 --> 00:02:18,610
+model-estimated remaining useful life — clearly labeled as historical dataset
+
+31
+00:02:18,610 --> 00:02:20,396
+replay, never live telemetry.
+
+32
+00:02:21,496 --> 00:02:26,749
+Compatible CSV ingestion validates twenty-six required columns in memory with
+
+33
+00:02:26,749 --> 00:02:31,934
+zero persistence and safely rejects unrelated machinery schemas. The What-If
+
+34
+00:02:31,934 --> 00:02:36,983
+Planner lets teams explore hypothetical policy thresholds and illustrative
+
+35
+00:02:36,983 --> 00:02:42,304
+cost assumptions, while exportable CSV and HTML reports support documentation.
+
+36
+00:02:43,404 --> 00:02:48,203
+Explainable AI presents SHAP TreeExplainer attributions computed directly on
+
+37
+00:02:48,203 --> 00:02:53,066
+the active XGBoost model—never claiming causation. The Model Performance view
+
+38
+00:02:53,066 --> 00:02:57,992
+transparently distinguishes the deployed XGBoost model from our offline Kaggle
+
+39
+00:02:57,992 --> 00:03:02,665
+GRU research leader, while calibrated drift monitoring separates synthetic
+
+40
+00:03:02,665 --> 00:03:04,812
+tests from live runtime telemetry.
+
+41
+00:03:06,112 --> 00:03:12,164
+Behind the interface stands a complete machine learning engineering workflow:
+
+42
+00:03:12,164 --> 00:03:17,509
+eight evaluated regression models on a leakage-safe three-way split,
+
+43
+00:03:17,509 --> 00:03:23,482
+14.08-cycle historical capped test RMSE for the offline GRU model, 15.83 for
+
+44
+00:03:23,482 --> 00:03:28,906
+the deployed XGBoost champion, an 18.52-times local pipeline speedup,
+
+45
+00:03:28,906 --> 00:03:34,800
+31.70-millisecond median local HTTP latency, twenty-eight passing automated
+
+46
+00:03:34,800 --> 00:03:38,416
+tests, and three green GitHub Actions CI jobs.
+
+47
+00:03:39,916 --> 00:03:44,297
+MaintenX AI represents a foundation for accessible industrial asset
+
+48
+00:03:44,297 --> 00:03:48,874
+intelligence. The next step is validating these capabilities with real
+
+49
+00:03:48,874 --> 00:03:53,385
+equipment, physical sensors, and industrial collaborators. Built with
+
+50
+00:03:53,385 --> 00:03:58,223
+open-source technologies and designed for continuous improvement, MaintenX
+
+51
+00:03:58,223 --> 00:04:02,735
+turns machine data into more informed maintenance decisions. Predict.
+
+52
+00:04:02,735 --> 00:04:04,108
+Understand. Maintain.

@@ -29,7 +29,7 @@
       "model_size_kb": 594.14,
       "metadata_path": "models/artifacts/FD001_phase2/champion_metadata.json",
       "human_approved": true,
-      "approved_by": "Om Kiran Kadam"
+      "approved_by": "QA Auditor"
     }
   ]
 }

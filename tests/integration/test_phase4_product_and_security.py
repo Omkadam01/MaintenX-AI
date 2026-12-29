@@ -21,7 +21,7 @@ def test_system_info_and_active_model_consistency(client):
     r = client.get("/api/v1/system/info")
     assert r.status_code == 200
     body = r.json()
-    assert body["version"] == "2.1.0-rc1"
+    assert body["version"] == "2.1.0"
     assert body["active_model_version"] == "fd001-xgboost-v2.0.0"
     assert body["active_model_algorithm"] == "xgboost"
 

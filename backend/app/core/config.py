@@ -12,7 +12,7 @@ from typing import List
 class Settings:
     app_name: str = "MaintenX AI"
     app_title: str = "MaintenX AI — Industrial Asset Intelligence & Predictive Maintenance API"
-    version: str = "2.1.0-rc1"
+    version: str = "2.1.0"
     environment: str = os.getenv("MAINTENX_ENV", "development")
     database_url: str = os.getenv("DATABASE_URL", "sqlite:///./data/maintenx.db")
     raw_data_dir: Path = Path(os.getenv("RAW_DATA_DIR", "data/raw"))
