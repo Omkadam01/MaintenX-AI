@@ -32,7 +32,7 @@
 
 <p align="center">
   <strong><a href="https://drive.google.com/file/d/1tL-c51d3oU3cQYjIGvxCTMBoGKHMHoK4/view?usp=drive_link">Watch on Google Drive (4:04 · 1080p)</a></strong> ·
-  <a href="https://github.com/Omkadam01/MaintenX-AI/raw/main/docs/demo/MaintenX-AI-Cinematic-Demo.mp4">Download MP4 from GitHub (21.57 MB)</a> ·
+  <a href="https://github.com/Omkadam01/MaintenX-AI/releases/download/v2.1.0/MaintenX-AI-Cinematic-Demo.mp4">Download MP4 from GitHub Release (21.57 MB)</a> ·
   <a href="docs/demo/MaintenX-AI-Subtitles.srt">English Subtitles (SRT)</a> ·
   <a href="docs/demo/ATTRIBUTION.md">Attribution</a>
 </p>
@@ -100,7 +100,7 @@ docker run -p 8000:8000 maintenx-ai
 
 - **[Technical Report (PDF)](docs/MaintenX-AI-Technical-Report.pdf)** · [Editable Source (MD)](docs/MaintenX-AI-Technical-Report.md)
 - **[Project Presentation (PPTX)](docs/MaintenX-AI-Presentation.pptx)** · [Slides (PDF)](docs/MaintenX-AI-Presentation.pdf)
-- **[Cinematic Demo Video (MP4)](docs/demo/MaintenX-AI-Cinematic-Demo.mp4)** · [Subtitles (SRT)](docs/demo/MaintenX-AI-Subtitles.srt) · [Attribution](docs/demo/ATTRIBUTION.md)
+- **[Cinematic Demo Video (MP4 — v2.1.0 Release)](https://github.com/Omkadam01/MaintenX-AI/releases/download/v2.1.0/MaintenX-AI-Cinematic-Demo.mp4)** · [Subtitles (SRT)](docs/demo/MaintenX-AI-Subtitles.srt) · [Attribution](docs/demo/ATTRIBUTION.md)
 - **[Supporting Evidence Archive](docs/supporting-evidence/)** (architecture, limitations, roadmap, security policy, phase audits, demo script)
 - **[Dataset Provenance](data/manifests/dataset_provenance.json)** · **[Changelog](CHANGELOG.md)** · **[Security Policy](SECURITY.md)** · **[Contributing](CONTRIBUTING.md)** · **[Third-Party Notices](THIRD_PARTY_NOTICES.md)**
 
